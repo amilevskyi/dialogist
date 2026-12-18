@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false
+  },
+  "include": ["src", "stories", ".storybook/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

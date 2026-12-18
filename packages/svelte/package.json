@@ -1,0 +1,51 @@
+{
+  "name": "@dialogist/svelte",
+  "version": "0.0.0",
+  "description": "Svelte adapter for dialogist — promise-based dialogs on top of @dialogist/core.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "svelte-package -i src -o dist",
+    "dev": "svelte-package -i src -o dist --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6010",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@dialogist/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/svelte-vite": "^11.0.7",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^4.0.4",
+    "@sveltejs/vite-plugin-svelte-8": "npm:@sveltejs/vite-plugin-svelte@^7.0.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/svelte": "^5.4.2",
+    "happy-dom": "^15.11.7",
+    "storybook": "^11.0.7",
+    "svelte": "^5.61.1",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0",
+    "vitest": "^2.1.8"
+  }
+}

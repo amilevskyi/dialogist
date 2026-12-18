@@ -1,0 +1,53 @@
+{
+  "name": "@dialogist/vue",
+  "version": "0.0.0",
+  "description": "Vue adapter for dialogist — promise-based dialogs on top of @dialogist/core.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6009",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@dialogist/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.20",
+    "@babel/preset-typescript": "^7.29.17",
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/vue3-vite": "^11.0.7",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/vue": "^8.1.0",
+    "@vitejs/plugin-vue-jsx": "^5.1.8",
+    "@vue/babel-plugin-jsx": "^2.0.1",
+    "happy-dom": "^15.11.7",
+    "storybook": "^11.0.7",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13"
+  }
+}

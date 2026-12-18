@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+allowBuilds:
+  "@biomejs/biome": true
+  esbuild: true
+  "@parcel/watcher": true
+  lmdb: true
+  msgpackr-extract: true
+minimumReleaseAgeExclude:
+  - "@vitejs/plugin-vue-jsx@5.1.8"

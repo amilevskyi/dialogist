@@ -1,0 +1,66 @@
+{
+  "name": "@dialogist/angular",
+  "version": "0.0.0",
+  "description": "Angular adapter for dialogist — promise-based dialogs on top of @dialogist/core.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "stories/**"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6012",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@dialogist/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.2.0",
+    "@analogjs/vitest-angular": "^3.2.0",
+    "@angular/build": "^21.0.0",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/compiler-cli": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@angular/platform-browser-dynamic": "^21.0.0",
+    "@angular/router": "^21.0.0",
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/angular-vite": "^11.0.7",
+    "@testing-library/angular": "^19.7.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@oxc-project/runtime": "^0.163.0",
+    "@types/node": "^22.10.2",
+    "jsdom": "^31.3.0",
+    "rxjs": "^7.8.0",
+    "storybook": "^11.0.7",
+    "tslib": "^2.8.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.8",
+    "zone.js": "~0.16.0"
+  }
+}

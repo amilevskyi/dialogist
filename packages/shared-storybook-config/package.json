@@ -1,0 +1,18 @@
+{
+  "name": "@dialogist/shared-storybook-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme": "./theme.ts",
+    "./manager-config": "./manager-config.ts",
+    "./site-header": "./site-header.ts",
+    "./docs-theme.css": "./docs-theme.css",
+    "./stories-fixtures/*": "./stories-fixtures/*.ts",
+    "./assets/*": "./assets/*"
+  },
+  "devDependencies": {
+    "storybook": "^11.0.7",
+    "typescript": "^5.7.2"
+  }
+}

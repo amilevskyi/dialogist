@@ -1,0 +1,17 @@
+{
+  "name": "@dialogist/docs-portal",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6100",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@storybook/html-vite": "^11.0.7",
+    "storybook": "^11.0.7",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0"
+  }
+}

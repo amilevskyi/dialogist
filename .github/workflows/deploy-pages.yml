@@ -1,0 +1,96 @@
+name: Deploy Storybook docs to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment at a time; let an in-flight one finish rather
+# than cancel it, since it may already be live.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Each package's Storybook is built independently (no shared builder
+      # config) and only combined afterwards into one Pages artifact, one
+      # subdirectory per package. Add a step here when a new framework
+      # package ships its own Storybook.
+      - name: Build @dialogist/core Storybook
+        run: pnpm --filter @dialogist/core run build-storybook
+
+      - name: Build @dialogist/react Storybook
+        run: pnpm --filter @dialogist/react run build-storybook
+
+      - name: Build @dialogist/preact Storybook
+        run: pnpm --filter @dialogist/preact run build-storybook
+
+      - name: Build @dialogist/vue Storybook
+        run: pnpm --filter @dialogist/vue run build-storybook
+
+      - name: Build @dialogist/svelte Storybook
+        run: pnpm --filter @dialogist/svelte run build-storybook
+
+      - name: Build @dialogist/solid Storybook
+        run: pnpm --filter @dialogist/solid run build-storybook
+
+      - name: Build @dialogist/angular Storybook
+        run: pnpm --filter @dialogist/angular run build-storybook
+
+      - name: Build docs-portal Storybook
+        env:
+          NODE_ENV: production
+        run: pnpm --filter @dialogist/docs-portal run build-storybook
+
+      - name: Assemble Pages site
+        run: |
+          set -e
+          rm -rf site
+          mkdir -p site/core site/react site/preact site/vue site/svelte site/solid site/angular
+          cp -r packages/docs-portal/storybook-static/. site/
+          cp -r packages/core/storybook-static/. site/core/
+          cp -r packages/react/storybook-static/. site/react/
+          cp -r packages/preact/storybook-static/. site/preact/
+          cp -r packages/vue/storybook-static/. site/vue/
+          cp -r packages/svelte/storybook-static/. site/svelte/
+          cp -r packages/solid/storybook-static/. site/solid/
+          cp -r packages/angular/storybook-static/. site/angular/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,49 @@
+{
+  "name": "@dialogist/preact",
+  "version": "0.0.0",
+  "description": "Preact adapter for dialogist — promise-based dialogs on top of @dialogist/core.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6008",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@dialogist/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "devDependencies": {
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/preact-vite": "^11.0.7",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/preact": "^3.2.4",
+    "happy-dom": "^15.11.7",
+    "preact": "^10.24.3",
+    "storybook": "^11.0.7",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0",
+    "vitest": "^2.1.8"
+  }
+}

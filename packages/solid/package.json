@@ -1,0 +1,51 @@
+{
+  "name": "@dialogist/solid",
+  "version": "0.0.0",
+  "description": "Solid adapter for dialogist — promise-based dialogs on top of @dialogist/core.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6011",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@dialogist/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "devDependencies": {
+    "@dialogist/shared-storybook-config": "workspace:*",
+    "@solidjs/testing-library": "^0.8.10",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@testing-library/jest-dom": "^6.6.3",
+    "esbuild-plugin-solid": "^0.6.0",
+    "happy-dom": "^15.11.7",
+    "solid-js": "^1.9.21",
+    "storybook": "^11.0.7",
+    "storybook-solidjs-vite": "^11.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^2.1.8"
+  }
+}

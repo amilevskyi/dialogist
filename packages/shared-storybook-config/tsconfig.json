@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": ["theme.ts", "manager-config.ts", "site-header.ts", "stories-fixtures", "assets.d.ts"]
+}
